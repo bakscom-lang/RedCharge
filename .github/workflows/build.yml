@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,9 +24,10 @@ jobs:
         run: unzip -q RedCharge-project.zip -d source
 
       - name: Сборка APK
-        run: |
-          cd source/RedCharge
-          gradle assembleDebug
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 8.9
+          arguments: -p source/RedCharge assembleDebug
 
       - name: Сохранение APK
         uses: actions/upload-artifact@v4
